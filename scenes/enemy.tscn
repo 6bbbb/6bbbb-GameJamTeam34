@@ -1,0 +1,76 @@
+[gd_scene load_steps=9 format=3 uid="uid://bb1lysil07irx"]
+
+[ext_resource type="Texture2D" uid="uid://nyoaerd167dk" path="res://images/ghost.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://ccy28kbxpou48" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="AudioStream" uid="uid://cmqt2g5mtl45n" path="res://sounds/hit.mp3" id="3_4ra3w"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7p1mj"]
+radius = 180.0
+height = 460.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_md0e3"]
+font_size = 24
+font_color = Color(1, 0, 0, 1)
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_md0e3"]
+bg_color = Color(0.6, 0.6, 0.6, 0.375)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ra3w"]
+bg_color = Color(0, 100, 0, 1)
+
+[sub_resource type="Environment" id="Environment_md0e3"]
+background_mode = 3
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.1
+glow_blend_mode = 1
+
+[node name="Enemy" type="CharacterBody2D"]
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_md0e3")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="Ghost" type="Sprite2D" parent="Area2D"]
+position = Vector2(0, -3)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_7p1mj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 1)
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CapsuleShape2D_7p1mj")
+
+[node name="lbl_damge" type="Label" parent="."]
+self_modulate = Color(1.5, 1.5, 1.5, 1)
+z_index = 2
+offset_left = -6.0
+offset_top = -40.0
+offset_right = 34.0
+offset_bottom = -6.0
+text = "15"
+label_settings = SubResource("LabelSettings_md0e3")
+horizontal_alignment = 1
+
+[node name="health_bar" type="ProgressBar" parent="."]
+offset_left = -43.0
+offset_top = -42.0
+offset_right = 40.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 10
+theme_override_styles/background = SubResource("StyleBoxFlat_md0e3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_4ra3w")
+step = 1.0
+value = 50.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_md0e3")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_4ra3w")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

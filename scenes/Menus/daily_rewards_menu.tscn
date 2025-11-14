@@ -1,0 +1,285 @@
+[gd_scene load_steps=9 format=3 uid="uid://btsrkls5ivjpe"]
+
+[ext_resource type="Texture2D" uid="uid://dvmcqyx7o4g07" path="res://images/coin_logo.png" id="1_1vd7y"]
+[ext_resource type="Script" uid="uid://dq2pewndoo7pb" path="res://scripts/daily_rewards_menu.gd" id="1_4xqb5"]
+[ext_resource type="Texture2D" uid="uid://do0m5y5f03jpj" path="res://images/Rectangle 3.png" id="2_w7say"]
+[ext_resource type="Texture2D" uid="uid://78souvfi067e" path="res://images/black_slipper.png" id="3_sdi8v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iryew"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_j4ec4"]
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_sdi8v"]
+font_size = 42
+
+[sub_resource type="LabelSettings" id="LabelSettings_4xqb5"]
+font_size = 24
+font_color = Color(1, 0.84313726, 0, 1)
+shadow_size = 5
+shadow_color = Color(0.80784315, 0.7058824, 0, 1)
+
+[node name="DailyRewardsMenu" type="Node2D"]
+script = ExtResource("1_4xqb5")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.855, 0.855)
+
+[node name="BG" type="Panel" parent="Camera2D"]
+offset_left = -679.0
+offset_top = -380.0
+offset_right = 14673.274
+offset_bottom = 15109.796
+scale = Vector2(0.088, 0.049)
+theme_override_styles/panel = SubResource("StyleBoxFlat_iryew")
+
+[node name="p_day1" type="Panel" parent="."]
+offset_left = -523.0
+offset_top = -236.0
+offset_right = -385.0
+offset_bottom = -88.0
+scale = Vector2(1.415, 1.415)
+
+[node name="lbl_count" type="Label" parent="p_day1"]
+layout_mode = 0
+offset_left = 98.233215
+offset_top = 119.43463
+offset_right = 138.23322
+offset_bottom = 147.43463
+text = "X10"
+label_settings = SubResource("LabelSettings_j4ec4")
+horizontal_alignment = 1
+
+[node name="title" type="Panel" parent="."]
+offset_left = -680.0
+offset_top = -379.0
+offset_right = 279.01062
+offset_bottom = -288.54065
+scale = Vector2(1.415, 1.415)
+
+[node name="lbl_title" type="Label" parent="title"]
+layout_mode = 0
+offset_left = 337.80917
+offset_top = 14.134282
+offset_right = 623.8092
+offset_bottom = 72.134285
+text = "Daily Rewards"
+label_settings = SubResource("LabelSettings_sdi8v")
+horizontal_alignment = 1
+
+[node name="p_day2" type="Panel" parent="."]
+offset_left = -269.0
+offset_top = -235.0
+offset_right = -131.0
+offset_bottom = -87.0
+scale = Vector2(1.415, 1.415)
+
+[node name="lbl_count" type="Label" parent="p_day2"]
+layout_mode = 0
+offset_left = 97.52651
+offset_top = 119.43463
+offset_right = 137.52652
+offset_bottom = 147.43463
+text = "X20"
+label_settings = SubResource("LabelSettings_j4ec4")
+horizontal_alignment = 1
+
+[node name="p_day3" type="Panel" parent="."]
+offset_left = -31.0
+offset_top = -234.0
+offset_right = 107.0
+offset_bottom = -86.0
+scale = Vector2(1.415, 1.415)
+
+[node name="lbl_count" type="Label" parent="p_day3"]
+layout_mode = 0
+offset_left = 98.23322
+offset_top = 120.14134
+offset_right = 138.23322
+offset_bottom = 148.14134
+text = "X30"
+label_settings = SubResource("LabelSettings_j4ec4")
+horizontal_alignment = 1
+
+[node name="p_day4" type="Panel" parent="."]
+offset_left = -514.0
+offset_top = 22.0
+offset_right = -376.0
+offset_bottom = 170.0
+scale = Vector2(1.415, 1.415)
+
+[node name="lbl_count" type="Label" parent="p_day4"]
+layout_mode = 0
+offset_left = 95.40637
+offset_top = 118.02121
+offset_right = 135.40637
+offset_bottom = 146.02121
+text = "X40"
+label_settings = SubResource("LabelSettings_j4ec4")
+horizontal_alignment = 1
+
+[node name="p_day5" type="Panel" parent="."]
+offset_left = -264.0
+offset_top = 22.0
+offset_right = -126.0
+offset_bottom = 170.0
+scale = Vector2(1.415, 1.415)
+
+[node name="lbl_count" type="Label" parent="p_day5"]
+layout_mode = 0
+offset_left = 96.81979
+offset_top = 119.43462
+offset_right = 136.8198
+offset_bottom = 147.43463
+text = "X50"
+label_settings = SubResource("LabelSettings_j4ec4")
+horizontal_alignment = 1
+
+[node name="p_day6" type="Panel" parent="."]
+offset_left = -29.0
+offset_top = 20.0
+offset_right = 109.0
+offset_bottom = 168.0
+scale = Vector2(1.415, 1.415)
+
+[node name="lbl_count" type="Label" parent="p_day6"]
+layout_mode = 0
+offset_left = 94.699646
+offset_top = 117.31449
+offset_right = 134.69965
+offset_bottom = 145.31448
+text = "X60"
+label_settings = SubResource("LabelSettings_j4ec4")
+horizontal_alignment = 1
+
+[node name="btn_back" type="Button" parent="."]
+offset_left = -657.0
+offset_top = 303.0
+offset_right = -570.865
+offset_bottom = 341.895
+text = "Back"
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CoinLogo" type="Sprite2D" parent="Control"]
+position = Vector2(-427, -105)
+scale = Vector2(0.3083751, 0.3083751)
+texture = ExtResource("1_1vd7y")
+
+[node name="CoinLogo4" type="Sprite2D" parent="Control"]
+position = Vector2(-417, 149)
+scale = Vector2(0.3083751, 0.3083751)
+texture = ExtResource("1_1vd7y")
+
+[node name="CoinLogo5" type="Sprite2D" parent="Control"]
+position = Vector2(-168, 149)
+scale = Vector2(0.3083751, 0.3083751)
+texture = ExtResource("1_1vd7y")
+
+[node name="CoinLogo6" type="Sprite2D" parent="Control"]
+position = Vector2(67, 149)
+scale = Vector2(0.3083751, 0.3083751)
+texture = ExtResource("1_1vd7y")
+
+[node name="CoinLogo2" type="Sprite2D" parent="Control"]
+position = Vector2(-172, -105)
+scale = Vector2(0.3083751, 0.3083751)
+texture = ExtResource("1_1vd7y")
+
+[node name="CoinLogo3" type="Sprite2D" parent="Control"]
+position = Vector2(68.000015, -105)
+scale = Vector2(0.3083751, 0.3083751)
+texture = ExtResource("1_1vd7y")
+
+[node name="btn_day3" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = -31.0
+offset_top = -234.0
+offset_right = 165.0
+offset_bottom = -182.0
+disabled = true
+text = "Day 3"
+
+[node name="btn_day2" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = -270.0
+offset_top = -234.0
+offset_right = -74.0
+offset_bottom = -182.0
+disabled = true
+text = "Day 2"
+
+[node name="btn_day1" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = -524.0
+offset_top = -237.0
+offset_right = -328.0
+offset_bottom = -185.0
+disabled = true
+text = "Day 1"
+
+[node name="btn_day4" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = -514.0
+offset_top = 21.0
+offset_right = -318.0
+offset_bottom = 73.0
+disabled = true
+text = "Day 4"
+
+[node name="btn_day5" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = -264.0
+offset_top = 23.0
+offset_right = -68.0
+offset_bottom = 75.0
+disabled = true
+text = "Day 5"
+
+[node name="btn_day6" type="Button" parent="Control"]
+layout_mode = 0
+offset_left = -29.0
+offset_top = 19.0
+offset_right = 167.0
+offset_bottom = 71.0
+disabled = true
+text = "Day 6"
+
+[node name="btn_day7" type="Button" parent="."]
+offset_left = 234.0
+offset_top = -160.0
+offset_right = 535.0
+offset_bottom = 138.0
+disabled = true
+
+[node name="Rectangle3" type="Sprite2D" parent="btn_day7"]
+position = Vector2(149.81354, 150)
+scale = Vector2(2.6271186, 2.6271186)
+texture = ExtResource("2_w7say")
+
+[node name="BlackSlipper" type="Sprite2D" parent="btn_day7"]
+position = Vector2(146, 148)
+scale = Vector2(2.2901454, 2.2901454)
+texture = ExtResource("3_sdi8v")
+
+[node name="Label" type="Label" parent="btn_day7/BlackSlipper"]
+offset_left = -34.058968
+offset_top = -101.74027
+offset_right = 29.941032
+offset_bottom = -67.74027
+text = "Day 7"
+label_settings = SubResource("LabelSettings_4xqb5")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="btn_back" to="." method="_on_btn_back_pressed"]
+[connection signal="pressed" from="Control/btn_day3" to="." method="_on_btn_day_3_pressed"]
+[connection signal="pressed" from="Control/btn_day2" to="." method="_on_btn_day_2_pressed"]
+[connection signal="pressed" from="Control/btn_day1" to="." method="_on_btn_day_1_pressed"]
+[connection signal="pressed" from="Control/btn_day4" to="." method="_on_btn_day_4_pressed"]
+[connection signal="pressed" from="Control/btn_day5" to="." method="_on_btn_day_5_pressed"]
+[connection signal="pressed" from="Control/btn_day6" to="." method="_on_btn_day_6_pressed"]
+[connection signal="pressed" from="btn_day7" to="." method="_on_btn_day_7_pressed"]

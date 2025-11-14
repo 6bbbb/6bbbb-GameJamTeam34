@@ -1,0 +1,29 @@
+[
+	{
+		"damage": 22.0,
+		"name": "Water Slipper",
+		"own": true,
+		"price": 4.99,
+		"skin_path": "res://images/skin3.png",
+		"speed": 400.0,
+		"ability" : "water"
+	},
+	{
+		"damage": 64.0,
+		"name": "Fire Slipper",
+		"own": false,
+		"price": 19.99,
+		"skin_path": "res://images/skin2.png",
+		"speed": 800.0,
+		"ability" : "fire"
+	},
+	{
+		"damage": 20.0,
+		"name": "Galaxy Slipper",
+		"own": false,
+		"price": 49.99,
+		"skin_path": "res://images/skin1.png",
+		"speed": 1000.0,
+		"ability" : "glaxy"
+	}
+]

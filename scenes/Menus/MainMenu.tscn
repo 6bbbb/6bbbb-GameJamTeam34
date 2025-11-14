@@ -1,0 +1,91 @@
+[gd_scene load_steps=8 format=3 uid="uid://dhon3fhivvmx2"]
+
+[ext_resource type="Script" uid="uid://ld663wks3m5m" path="res://scripts/main_menu.gd" id="1_6p30y"]
+[ext_resource type="Texture2D" uid="uid://do0m5y5f03jpj" path="res://images/Rectangle 3.png" id="2_5crfs"]
+[ext_resource type="Texture2D" uid="uid://78souvfi067e" path="res://images/black_slipper.png" id="3_pl1hl"]
+[ext_resource type="Texture2D" uid="uid://hr5uiqkh2cyv" path="res://images/bg_character.png" id="4_pl1hl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0tlw"]
+
+[sub_resource type="Gradient" id="Gradient_5crfs"]
+colors = PackedColorArray(0.401869, 0.540525, 0.676399, 1, 0.223103, 0.223103, 0.223103, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_g0tlw"]
+gradient = SubResource("Gradient_5crfs")
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_6p30y")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="BG" type="Panel" parent="Camera2D"]
+visible = false
+offset_left = -579.0
+offset_top = -322.0
+offset_right = 14421.0
+offset_bottom = 14678.0
+scale = Vector2(0.0775618, 0.0434377)
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0tlw")
+
+[node name="TextureRect" type="TextureRect" parent="Camera2D"]
+offset_left = -577.0
+offset_top = -327.0
+offset_right = 578.0
+offset_bottom = 321.0
+scale = Vector2(1, 1.0073133)
+texture = SubResource("GradientTexture1D_g0tlw")
+metadata/_edit_use_anchors_ = true
+
+[node name="btn_start_game" type="Button" parent="Camera2D"]
+offset_left = -178.0
+offset_top = -221.00002
+offset_right = 22.0
+offset_bottom = -146.00002
+scale = Vector2(1.76, 1.5599991)
+theme_override_font_sizes/font_size = 24
+text = "Start Game"
+
+[node name="btn_dailay_rewards" type="Button" parent="Camera2D"]
+offset_left = 459.99997
+offset_top = -300.99997
+offset_right = 570.0
+offset_bottom = -191.99997
+scale = Vector2(0.885, 0.885)
+theme_override_font_sizes/font_size = 24
+text = "DR"
+
+[node name="DR_BG" type="Sprite2D" parent="Camera2D/btn_dailay_rewards"]
+position = Vector2(55, 54)
+texture = ExtResource("2_5crfs")
+
+[node name="slipper" type="Sprite2D" parent="Camera2D/btn_dailay_rewards"]
+position = Vector2(53, 57)
+texture = ExtResource("3_pl1hl")
+
+[node name="btn_shop" type="Button" parent="Camera2D"]
+offset_left = -173.0
+offset_top = -53.0
+offset_right = 27.0
+offset_bottom = 22.0
+scale = Vector2(1.76, 1.5599991)
+theme_override_font_sizes/font_size = 24
+text = "Shop"
+
+[node name="btn_quit" type="Button" parent="Camera2D"]
+offset_left = -175.0
+offset_top = 124.0
+offset_right = 25.0
+offset_bottom = 199.0
+scale = Vector2(1.76, 1.5599991)
+theme_override_font_sizes/font_size = 24
+text = "Quit"
+
+[node name="BgCharacter" type="Sprite2D" parent="."]
+position = Vector2(-380, 132)
+scale = Vector2(4.590909, 4.590909)
+texture = ExtResource("4_pl1hl")
+
+[connection signal="pressed" from="Camera2D/btn_start_game" to="." method="_on_btn_start_game_pressed"]
+[connection signal="pressed" from="Camera2D/btn_dailay_rewards" to="." method="_on_btn_dailay_rewards_pressed"]
+[connection signal="pressed" from="Camera2D/btn_shop" to="." method="_on_btn_shop_pressed"]
+[connection signal="pressed" from="Camera2D/btn_quit" to="." method="_on_btn_quit_pressed"]

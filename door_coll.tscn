@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dskhdhk8dnxyt"]
+
+[ext_resource type="Script" uid="uid://cdihpsdh65rv" path="res://scripts/door_coll.gd" id="1_3mpuq"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pvwrb"]
+radius = 43.0
+height = 152.0
+
+[node name="door_coll" type="Area2D"]
+collision_layer = 3
+collision_mask = 3
+script = ExtResource("1_3mpuq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_pvwrb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

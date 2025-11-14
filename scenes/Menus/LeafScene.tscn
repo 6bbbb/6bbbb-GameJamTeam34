@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://brtllhkk11esm"]
+
+[ext_resource type="Script" uid="uid://d2y4c75q5wov5" path="res://scenes/Menus/leaf_number.gd" id="1_uqgfe"]
+[ext_resource type="Texture2D" uid="uid://bf4e22vi52y34" path="res://images/Leafs/leaf1.png" id="2_uqgfe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f505u"]
+bg_color = Color(0, 0, 0, 0.8117647)
+
+[node name="Leaf" type="Node2D"]
+z_index = 5
+script = ExtResource("1_uqgfe")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.855, 0.855)
+
+[node name="BG" type="Panel" parent="Camera2D"]
+offset_left = -679.0
+offset_top = -380.0
+offset_right = 14673.274
+offset_bottom = 15109.796
+scale = Vector2(0.088, 0.049)
+theme_override_styles/panel = SubResource("StyleBoxFlat_f505u")
+
+[node name="Leaf" type="Sprite2D" parent="."]
+position = Vector2(-10, -16)
+texture = ExtResource("2_uqgfe")
+
+[node name="btn_Close" type="Button" parent="."]
+offset_left = -374.0
+offset_top = 255.0
+offset_right = -326.0
+offset_bottom = 286.0
+text = "close"
+
+[connection signal="pressed" from="btn_Close" to="." method="_on_btn_close_pressed"]

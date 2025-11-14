@@ -1,0 +1,100 @@
+[gd_scene load_steps=6 format=3 uid="uid://4gpwnngooqc3"]
+
+[ext_resource type="Script" uid="uid://leeqwsqqb4q6" path="res://scripts/shop.gd" id="1_100s2"]
+
+[sub_resource type="Gradient" id="Gradient_100s2"]
+colors = PackedColorArray(0.401869, 0.540525, 0.676399, 1, 0.223103, 0.223103, 0.223103, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lx5au"]
+gradient = SubResource("Gradient_100s2")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qaxay"]
+bg_color = Color(0.796078, 0.890196, 0, 0.4)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_100s2"]
+bg_color = Color(0.435249, 0.342792, 0.829943, 0.4)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="Shop" type="Node2D"]
+script = ExtResource("1_100s2")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_left = -580.0
+offset_top = -325.0
+offset_right = 575.0
+offset_bottom = 323.0
+texture = SubResource("GradientTexture1D_lx5au")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -499.29
+offset_top = -111.0
+offset_right = 500.71
+offset_bottom = 139.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(386, 125)
+follow_focus = true
+draw_focus_border = true
+
+[node name="GridContainer" type="GridContainer" parent="ScrollContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 50
+columns = 4
+
+[node name="btn_back" type="Button" parent="."]
+offset_left = -557.0
+offset_top = 272.0
+offset_right = -470.865
+offset_bottom = 310.895
+text = "Back"
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = -574.0
+offset_top = -317.0
+offset_right = -424.0
+offset_bottom = -267.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_qaxay")
+
+[node name="lbl_coins" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 14.0
+offset_right = 114.0
+offset_bottom = 37.0
+text = "Coins  : 50000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="pnl_message" type="Panel" parent="."]
+visible = false
+offset_left = -108.0
+offset_top = -99.0
+offset_right = 92.0
+offset_bottom = 101.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_100s2")
+
+[node name="lbl_Message" type="Label" parent="pnl_message"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 27.0
+offset_right = 109.0
+offset_bottom = 50.0
+text = "Message"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="btn_back" to="." method="_on_btn_back_pressed"]

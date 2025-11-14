@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://bclq0eit2otdo"]
+
+[ext_resource type="Script" uid="uid://pwhqh4xtr1fb" path="res://scripts/leaf.gd" id="1_4r3pj"]
+[ext_resource type="Texture2D" uid="uid://cru23op1a6c5u" path="res://images/leaf.png" id="1_wmchb"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wmchb"]
+radius = 12.726351
+height = 36.72059
+
+[node name="Leaf" type="Area2D"]
+script = ExtResource("1_4r3pj")
+
+[node name="Leaf" type="Sprite2D" parent="."]
+texture = ExtResource("1_wmchb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-5.9999995, -5)
+rotation = -0.7696902
+shape = SubResource("CapsuleShape2D_wmchb")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

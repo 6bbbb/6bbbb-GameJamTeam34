@@ -1,0 +1,110 @@
+[gd_scene load_steps=8 format=3 uid="uid://bn5hmsm5vl20f"]
+
+[ext_resource type="Script" uid="uid://fangrvqt40ij" path="res://scripts/weapon_item.gd" id="1_e3ssu"]
+[ext_resource type="Texture2D" uid="uid://7m18h4c3ylht" path="res://images/drop.png" id="2_fm3dc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fm3dc"]
+bg_color = Color(0.61339, 0.61339, 0.61339, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_36qk8"]
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_fm3dc"]
+font_size = 12
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2firs"]
+font_size = 12
+font_color = Color(0.000131686, 0.346053, 0.997998, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8jruf"]
+font_size = 12
+font_color = Color(0, 1, 0, 1)
+
+[node name="WeaponItem" type="Control"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -52.5
+offset_right = 50.0
+offset_bottom = 52.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e3ssu")
+
+[node name="Panel" type="Panel" parent="."]
+custom_minimum_size = Vector2(200, 250)
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fm3dc")
+
+[node name="image" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 3.0
+offset_right = 537.0
+offset_bottom = 515.0
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_fm3dc")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="lbl_name" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 135.0
+offset_right = 95.0
+offset_bottom = 177.0
+text = "Name"
+label_settings = SubResource("LabelSettings_36qk8")
+vertical_alignment = 1
+
+[node name="lbl_damage" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 165.0
+offset_right = 94.0
+offset_bottom = 207.0
+text = "Damage : "
+label_settings = SubResource("LabelSettings_fm3dc")
+vertical_alignment = 1
+
+[node name="lbl_speed" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 187.0
+offset_right = 94.0
+offset_bottom = 229.0
+text = "Speed : "
+label_settings = SubResource("LabelSettings_2firs")
+vertical_alignment = 1
+
+[node name="lbl_price" type="Label" parent="Panel"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 209.0
+offset_right = 94.0
+offset_bottom = 251.0
+text = "Price : "
+label_settings = SubResource("LabelSettings_8jruf")
+vertical_alignment = 1
+
+[node name="btn_buy" type="Button" parent="Panel"]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 210.0
+offset_right = 184.665
+offset_bottom = 241.0
+text = "Buy"
+
+[connection signal="pressed" from="Panel/btn_buy" to="." method="_on_btn_buy_pressed"]
